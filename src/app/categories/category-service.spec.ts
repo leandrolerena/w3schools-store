@@ -29,4 +29,25 @@ describe('CategoryService', () => {
     expect(await categories).toEqual([beverages]);
     api.verify();
   });
+
+  it('saves a category with POST /api/categories and returns its new ID', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting()],
+    });
+    const service = TestBed.inject(CategoryService);
+    const api = TestBed.inject(HttpTestingController);
+
+    const newId = firstValueFrom(
+      service.createCategory({ CategoryName: 'Frozen Food', Description: 'Ice cream and more' }),
+    );
+    const request = api.expectOne('/api/categories');
+    request.flush({ affectedRows: 1, insertId: 9 });
+
+    expect(request.request.method).toBe('POST');
+    expect(request.request.body).toEqual({
+      CategoryName: 'Frozen Food',
+      Description: 'Ice cream and more',
+    });
+    expect(await newId).toBe(9);
+  });
 });
