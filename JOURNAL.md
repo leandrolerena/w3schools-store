@@ -1,47 +1,67 @@
 # Journal
 
-<!--
-Vorlage für das Journal der Projektarbeit Webtechnologien.
-Kopiere sie im Terminal nach JOURNAL.md: cp JOURNAL_VORLAGE.md JOURNAL.md
-Ersetze in JOURNAL.md die Platzhalter in <spitzen Klammern> und lösche Überschriften, die Ihr nicht braucht.
-Lösche einen Kommentar wie diesen, sobald Du den Abschnitt darunter geschrieben hast.
-Allein: «Wie ich Git einsetze» statt «Wie wir Git einsetzen».
--->
-
 ## Ziele
 
-<!-- Jede Person schreibt unter ihren Vornamen 1–2 Sätze: Was will ich in der Projektarbeit lernen oder erreichen? -->
+### Ubejd
 
-### < Ubejd Idrizoski 1>
 
-### < Maurice Kühni 2>
 
-### < Stefan Keller 3>
+### Maurice
+
+
+
+### Stefan
+
+
 
 ## Konzept
 
-<!-- 1–2 Sätze: Was kann Eure Anwendung am Ende zusätzlich, und mit welchen Entities (z. B. categories, customers)? Die fertigen Use Cases beschreibt Ihr in README.md. -->
+Unser w3schools-store kann am Ende Kategorien, Kunden und Lieferanten anzeigen, Kategorien und Kunden erstellen, ändern und löschen, und die Daten durchsuchen, sortieren und filtern. Wir arbeiten mit den Entities `categories`, `customers` und `suppliers`.
 
 ## Vorgehen
 
-<!-- 1–2 Sätze: In welcher Reihenfolge baut Ihr die Use Cases, und wer übernimmt welchen? -->
+Wir bauen die Use Cases nacheinander in drei Blöcken: Zuerst macht Ubejd die ersten drei, dann Maurice drei, dann Stefan drei. Die drei Features bauen wir am Schluss zusammen.
+
+| # | Use Case | Methode | Person |
+|---|---|---|---|
+| 1 | Kategorien anzeigen | `GET` | Ubejd ✅ |
+| 2 | Kategorie erstellen | `POST` | Ubejd ✅ |
+| 3 | Kategorie ändern | `PATCH` | Ubejd |
+| 4 | Kunden anzeigen | `GET` | Maurice |
+| 5 | Kunde erstellen | `POST` | Maurice |
+| 6 | Kunde ändern | `PATCH` | Maurice |
+| 7 | Lieferanten anzeigen | `GET` | Stefan |
+| 8 | Kategorie löschen | `DELETE` | Stefan |
+| 9 | Kunde löschen | `DELETE` | Stefan |
+| 10 | Kunden suchen | Feature | alle |
+| 11 | Produkte nach Preis sortieren | Feature | alle |
+| 12 | Produkte nach Kategorie filtern | Feature | alle |
 
 ### Wie wir Git einsetzen
 
-<!-- 1–2 Sätze: Wie benennt Ihr Branches, und wer reviewt welchen Pull Request? Ändert sich Euer Vorgehen, ergänzt Ihr den Abschnitt mit Datum und Grund. -->
+Jeder Use Case bekommt einen eigenen Branch mit einem kurzen Namen auf Deutsch, z. B. `kategorie-erstellen`. Wer einen Pull Request erstellt, mergt ihn nicht selbst: Eine andere Person aus der Gruppe reviewt und mergt ihn. Das Journal committen wir direkt auf `main`.
+
+17.12.2026: Pull Request #2 habe ich aus Versehen selbst gemergt. Ab jetzt mergt immer eine andere Person.
 
 ## Einträge
 
-<!-- Nach jeder Arbeitssitzung ein Eintrag unter Deinem Vornamen, der neueste oben. Habt Ihr zusammen gearbeitet, schreibt eine Person den Eintrag und nennt alle Beteiligten. -->
+### Ubejd
 
-### <Vorname 1>
+#### 17.12.2026
 
-#### <TT.MM.JJJJ>
+- Gemacht:
+  - Use Case «Kategorien anzeigen» (GET /categories) fertig gemacht: Liste der Kategorien mit Lade- und Fehlermeldung, Route `/categories`, Link im Menü und Tests. Pull Request #1, gemergt von Maurice.
+  - Use Case «Kategorie erstellen» (POST /categories) gebaut: Formular mit Name und Beschreibung, Methode `createCategory` im Service, Route `/categories/new`, Link im Menü und Tests. Den Request zuerst mit dem REST Client ausprobiert, dann im Browser getestet und mit GET geprüft, ob die Kategorie in der Datenbank ist. Pull Request #2.
+  - Zusammen die Aufteilung der Use Cases festgelegt.
+- Gut gelaufen: Beide Use Cases funktionieren, und alle 27 Tests sind grün. Ich verstehe jetzt, wie Branch, Commit, Push, Pull Request und Merge zusammenhängen und welche Dateien bei einem Request beteiligt sind (Seite → Service → REST-API → Datenbank).
+- Nicht so gut gelaufen: Beim ersten POST mit dem REST Client kam ein Fehler 500, weil die Kategorie-ID 1234 schon existierte. Die ID vergibt die Datenbank selbst. Ein paar Tippfehler (fehlende Klammern, `ture` statt `true`, ein `:` zu viel) haben die App kurz blockiert. Den Pull Request #2 habe ich selbst gemergt, statt ihn von jemand anderem reviewen zu lassen.
 
-- Gemacht: …
-- Gut gelaufen: …
-- Nicht so gut gelaufen: …
+#### 30.11.2026
 
-### <Vorname 2>
+- Gemacht: Journal aus der Vorlage angelegt und auf GitHub hochgeladen.
+- Gut gelaufen: Fork, Einladungen und der erste Push haben funktioniert.
+- Nicht so gut gelaufen: –
 
-### <Vorname 3>
+### Maurice
+
+### Stefan
