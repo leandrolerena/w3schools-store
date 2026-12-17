@@ -1,0 +1,25 @@
+Get=
+
+	- Nach Kunden Sortieren 
+	- Sortierung der verschiedenen Produkten 
+	- Preis Teuer/Günstig
+	- Eventuelle Suchfunktion  
+	- Alphabet 
+
+
+Post=
+	- Kategorien erstellen
+	- Kunden erstellen
+
+
+
+Patch= 
+	- Kunden und Versender ändern
+
+Delete
+	- Kunde und Versender löschen
+	- Produkte löschen 
+
+
+Erweiterungen
+	- 
