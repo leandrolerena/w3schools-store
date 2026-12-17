@@ -1,0 +1,61 @@
+<header class="page-header">
+  <h1>New category</h1>
+  <p class="lead">Add a category to the w3schools database.</p>
+</header>
+
+<form class="form" [formRoot]="categoryForm">
+  <div class="form-field">
+    <label for="category-name">Name</label>
+    <input
+      id="category-name"
+      [formField]="categoryForm.CategoryName"
+      [attr.aria-invalid]="showsError(categoryForm.CategoryName)"
+      aria-describedby="category-name-error"
+    />
+    @if (showsError(categoryForm.CategoryName)) {
+      <p class="field-error" id="category-name-error">
+        {{ categoryForm.CategoryName().errors()[0].message }}
+      </p>
+    }
+  </div>
+
+  <div class="form-field">
+    <label for="category-description">Description</label>
+    <input
+      id="category-description"
+      [formField]="categoryForm.Description"
+      [attr.aria-invalid]="showsError(categoryForm.Description)"
+      aria-describedby="category-description-error"
+    />
+    @if (showsError(categoryForm.Description)) {
+      <p class="field-error" id="category-description-error">
+        {{ categoryForm.Description().errors()[0].message }}
+      </p>
+    }
+  </div>
+
+  <button type="submit">Save category</button>
+</form>
+
+@if (savedCategoryId()) {
+  <p class="message message-success" role="status">
+    The category was saved as no. {{ savedCategoryId() }}.
+  </p>
+}
+
+@if (refusal()) {
+  <div class="message message-error" role="alert">
+    <h2>The category could not be saved</h2>
+    <p>The REST API refused it: {{ refusal() }}</p>
+  </div>
+}
+
+@if (saveFailed()) {
+  <div class="message message-error" role="alert">
+    <h2>The category could not be saved</h2>
+    <p>
+      The store cannot reach the REST API. Check that it is running: open a terminal in
+      <code>~/w3schools-database</code> and run <code>docker-compose up -d</code>. Then save again.
+    </p>
+  </div>
+}
