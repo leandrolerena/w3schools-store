@@ -17,6 +17,7 @@
         @if (category.Description) {
           <p>{{ category.Description }}</p>
         }
+        <a [routerLink]="['/categories', category.CategoryID, 'edit']">Change</a>
       </li>
     } @empty {
       <li>No categories found.</li>

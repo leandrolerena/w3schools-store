@@ -50,4 +50,41 @@ describe('CategoryService', () => {
     });
     expect(await newId).toBe(9);
   });
+
+  it('loads one category from GET /api/categories/:id', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting()],
+    });
+    const service = TestBed.inject(CategoryService);
+    const api = TestBed.inject(HttpTestingController);
+
+    const category = firstValueFrom(service.getCategory(1));
+    const request = api.expectOne('/api/categories/1');
+
+    expect(request.request.method).toBe('GET');
+    request.flush([beverages]);
+
+    expect(await category).toEqual(beverages);
+  });
+
+  it('changes a category with PATCH /api/categories/:id', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting()],
+    });
+    const service = TestBed.inject(CategoryService);
+    const api = TestBed.inject(HttpTestingController);
+
+    const changed = firstValueFrom(
+      service.updateCategory(1, { CategoryName: 'Drinks', Description: 'Coffee and tea' }),
+    );
+    const request = api.expectOne('/api/categories/1');
+    request.flush({ affectedRows: 1 });
+
+    expect(request.request.method).toBe('PATCH');
+    expect(request.request.body).toEqual({
+      CategoryName: 'Drinks',
+      Description: 'Coffee and tea',
+    });
+    expect(await changed).toBe(1);
+  });
 });

@@ -60,7 +60,10 @@ describe('CategoryForm', () => {
     page.querySelector('button')?.click();
     await fixture.whenStable();
 
-    expect(sentCategory).toEqual({ CategoryName: 'Frozen Food', Description: 'Ice cream and more' });
+    expect(sentCategory).toEqual({
+      CategoryName: 'Frozen Food',
+      Description: 'Ice cream and more',
+    });
     expect(page.querySelector('[role="status"]')?.textContent).toContain('no. 9');
     expect(page.querySelector<HTMLInputElement>('#category-name')?.value).toBe('');
   });

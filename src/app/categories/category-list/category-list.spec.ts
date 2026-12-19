@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { NEVER, Observable, of, throwError } from 'rxjs';
 import { Category } from '../category';
 import { CategoryService } from '../category-service';
@@ -15,7 +16,7 @@ const apiNotReachable = throwError(() => new Error('API not reachable'));
 function showCategoryList(getCategories: () => Observable<Category[]>) {
   TestBed.configureTestingModule({
     imports: [CategoryList],
-    providers: [{ provide: CategoryService, useValue: { getCategories } }],
+    providers: [provideRouter([]), { provide: CategoryService, useValue: { getCategories } }],
   });
   const fixture = TestBed.createComponent(CategoryList);
   fixture.detectChanges();
